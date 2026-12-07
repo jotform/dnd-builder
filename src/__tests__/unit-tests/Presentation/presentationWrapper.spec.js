@@ -40,7 +40,7 @@ describe('PresentationWrapper', () => {
     expect(presentationWrapper.find(selectors.progressBar)).toHaveLength(0);
   });
 
-  it.only('Should Not Render PresentationHeader, Progress Bar if isFullScreen true', () => {
+  it('Should Not Render PresentationHeader, Progress Bar if isFullScreen true', () => {
     const presentationWrapper = mountWithProviders(<PresentationWrapper />, { presentationProps: { isFullscreen: true } });
     expect(presentationWrapper.find(selectors.progressBar)).toHaveLength(0);
   });
