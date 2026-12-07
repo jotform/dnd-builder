@@ -10,7 +10,7 @@ const presentationStore = props => {
     currentPage: props.currentPage || 1,
     fittedZoom: 1,
     isFullscreen: props.isFullscreen || false,
-    pageCount: 0,
+    pageCount: props.pageCount || 0,
     presentationBarActions: props.presentationBarActions || [],
     setCurrentPage: currentPage => set({ currentPage }),
     setFittedZoom: fittedZoom => set({ fittedZoom }),
@@ -37,9 +37,11 @@ export const PresentationProvider = ({ children, ...props }) => {
   const pages = usePropStore(state => state.pages);
 
   useEffect(() => {
-    const { setPageCount } = storeRef.current.getState();
-    setPageCount(pages.length);
-  }, [pages]);
+    if (pages.length > 0 || props.pageCount === undefined) {
+      const { setPageCount } = storeRef.current.getState();
+      setPageCount(pages.length);
+    }
+  }, [pages, props.pageCount]);
 
   const { presentationBarActions } = props;
   useEffect(() => {
