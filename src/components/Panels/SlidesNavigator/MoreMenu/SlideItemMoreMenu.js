@@ -56,6 +56,10 @@ const SlideItemMoreMenu = forwardRef(({ order, page, selected }, ref) => {
   const onPageDuplicate = usePropStore(state => state.onPageDuplicate);
   const onPageRemove = usePropStore(state => state.onPageRemove);
   const onAnEventTrigger = usePropStore(state => state.onAnEventTrigger);
+  const disableInteraction = usePropStore(state => state.disableInteraction);
+  const isAddDisabled = disableInteraction.indexOf('add') > -1;
+  const isDuplicateDisabled = disableInteraction.indexOf('duplicate') > -1;
+  const isRemoveDisabled = disableInteraction.indexOf('remove') > -1;
 
   const { ADD_NEW_SLIDE, DELETE_SLIDE, DUPLICATE_SLIDE } = useTranslatedTexts();
 
@@ -131,6 +135,7 @@ const SlideItemMoreMenu = forwardRef(({ order, page, selected }, ref) => {
   };
 
   const handleAddNewSlide = useCallback(() => {
+    if (isAddDisabled) return;
     const nextPageOrder = order + 1;
     onPageAdd(nextPageOrder);
     onAnEventTrigger('addNewPageFromSlides', nextPageOrder);
@@ -138,9 +143,10 @@ const SlideItemMoreMenu = forwardRef(({ order, page, selected }, ref) => {
     window.setTimeout(() => {
       setVisiblePageOrder(nextPageOrder);
     }, PAGE_ACTIONS_SYNC_MS);
-  }, [onPageAdd, order, onAnEventTrigger, setVisiblePageOrder]);
+  }, [isAddDisabled, onPageAdd, order, onAnEventTrigger, setVisiblePageOrder]);
 
   const handleDuplicateSlide = useCallback(() => {
+    if (isDuplicateDisabled) return;
     const nextPageOrder = order + 1;
     onPageDuplicate(page);
     onAnEventTrigger('duplicatePage', nextPageOrder);
@@ -148,9 +154,10 @@ const SlideItemMoreMenu = forwardRef(({ order, page, selected }, ref) => {
     window.setTimeout(() => {
       setVisiblePageOrder(nextPageOrder);
     }, PAGE_ACTIONS_SYNC_MS);
-  }, [onPageDuplicate, page, order, onAnEventTrigger, setVisiblePageOrder]);
+  }, [isDuplicateDisabled, onPageDuplicate, page, order, onAnEventTrigger, setVisiblePageOrder]);
 
   const handleDeleteSlide = useCallback(() => {
+    if (isRemoveDisabled) return;
     onPageRemove(page.id);
     onAnEventTrigger('removePageFromSlides', page.id);
     setIsOpen(false);
@@ -158,7 +165,7 @@ const SlideItemMoreMenu = forwardRef(({ order, page, selected }, ref) => {
     window.setTimeout(() => {
       setVisiblePageOrder(visibleOrderAfterDelete);
     }, PAGE_ACTIONS_SYNC_MS);
-  }, [page, order, onPageRemove, onAnEventTrigger, setVisiblePageOrder]);
+  }, [isRemoveDisabled, page, order, onPageRemove, onAnEventTrigger, setVisiblePageOrder]);
 
   const schemaOptions = useMemo(() => {
     return (
@@ -167,6 +174,7 @@ const SlideItemMoreMenu = forwardRef(({ order, page, selected }, ref) => {
           className: 'slides-navigator-context-menu-item',
           icon: <icons.plus className="slides-navigator-context-menu-item-icon" />,
           id: 'add_new_slide',
+          isDisabled: isAddDisabled,
           isVisible: true,
           onClick: handleAddNewSlide,
           textClassName: 'slides-navigator-context-menu-item-text add',
@@ -176,6 +184,7 @@ const SlideItemMoreMenu = forwardRef(({ order, page, selected }, ref) => {
           className: 'slides-navigator-context-menu-item',
           icon: <icons.duplicate className="slides-navigator-context-menu-item-icon" />,
           id: 'duplicate_slide',
+          isDisabled: isDuplicateDisabled,
           isVisible: true,
           onClick: handleDuplicateSlide,
           textClassName: 'slides-navigator-context-menu-item-text duplicate',
@@ -185,6 +194,7 @@ const SlideItemMoreMenu = forwardRef(({ order, page, selected }, ref) => {
           className: 'slides-navigator-context-menu-item',
           icon: <icons.trash className="slides-navigator-context-menu-item-icon delete" />,
           id: 'delete_slide',
+          isDisabled: isRemoveDisabled,
           isVisible: true,
           onClick: handleDeleteSlide,
           textClassName: 'slides-navigator-context-menu-item-text delete',
@@ -192,7 +202,7 @@ const SlideItemMoreMenu = forwardRef(({ order, page, selected }, ref) => {
         },
       ]
     );
-  }, [handleAddNewSlide, handleDuplicateSlide, handleDeleteSlide, ADD_NEW_SLIDE, DUPLICATE_SLIDE, DELETE_SLIDE]);
+  }, [handleAddNewSlide, handleDuplicateSlide, handleDeleteSlide, isAddDisabled, isDuplicateDisabled, isRemoveDisabled, ADD_NEW_SLIDE, DUPLICATE_SLIDE, DELETE_SLIDE]);
 
   const handleOpenMenu = useCallback(e => {
     setIsOpen(true);
@@ -243,6 +253,7 @@ const SlideItemMoreMenu = forwardRef(({ order, page, selected }, ref) => {
                   <button
                     key={schemaOption.id}
                     className={schemaOption.className}
+                    disabled={schemaOption.isDisabled}
                     id={schemaOption.id}
                     onClick={schemaOption.onClick}
                     type="button"

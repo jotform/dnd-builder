@@ -51,7 +51,7 @@ const Scene = () => {
   const [isListMeasured, setIsListMeasured] = useState(false);
   const canvasRef = useRef(null);
 
-  const refs = useRef({});
+  const refs = useRef(Object.create(null));
   const getPageRef = useCallback(pageID => {
     if (!refs.current[pageID]) {
       refs.current[pageID] = createRef(null);
