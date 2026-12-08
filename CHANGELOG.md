@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [3.9.11](https://github.com/jotform/dnd-builder/compare/v3.9.9...v3.9.11) (2026-12-08)
+
+
+### Bug Fixes
+
+* **textEditor:** prevent HTML injection in empty content placeholders ([751a0ca](https://github.com/jotform/dnd-builder/commit/751a0ca936ce811143f23f62279b949a2a9bef43))
+
 ## [3.9.10](https://github.com/jotform/dnd-builder/compare/v3.9.9...v3.9.10) (2026-12-08)
 
 
