@@ -163,7 +163,8 @@ const RightPanel = () => {
     return itemAccessor(selectedItem)?.actions || { settings: true };
   }, [itemAccessor, selectedItem]);
 
-  const isItemWithoutSettings = editedElement.substr(0, 2) === 'i_' && !selectedItemActions?.settings;
+  const isItemWithoutSettings = editedElement.substr(0, 2) === 'i_'
+    && (selectedItem?.isLocked || !selectedItemActions?.settings);
 
   const tabsWithSettings = useMemo(() => {
     if (isItemWithoutSettings) return {};

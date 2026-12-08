@@ -19,6 +19,8 @@ const Settings = ({
   const useExperimentalFeatures = usePropStore(state => state.useExperimentalFeatures);
 
   const onItemChange = (target, changes) => {
+    if (item?.isLocked) return false;
+
     const nextItem = { ...item, ...changes };
     const minimumSize = element.getMinimumSize?.(nextItem);
     if (!minimumSize) return onChange(target, changes);
