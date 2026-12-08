@@ -9,8 +9,11 @@ const PageAdder = ({
 }) => {
   const pageCount = usePropStore(state => state.pages.length);
   const onPageAdd = usePropStore(state => state.onPageAdd);
+  const disableInteraction = usePropStore(state => state.disableInteraction);
+  const isAddDisabled = disableInteraction.indexOf('add') > -1;
   const scrollToPage = useScrollToPage();
   const onPageAddClick = () => {
+    if (isAddDisabled) return;
     const newPageIndex = pageCount + 1;
     onPageAdd(newPageIndex);
     scrollToPage(newPageIndex, 350);
@@ -20,6 +23,7 @@ const PageAdder = ({
   return (
     <button
       className={classNames('pageAdder', additionalClass)}
+      disabled={isAddDisabled}
       onClick={onPageAddClick}
       type="button"
     >
