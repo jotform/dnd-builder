@@ -1,3 +1,5 @@
+import domPurify from 'dompurify';
+
 export const capitalize = string => {
   if (typeof string !== 'string') return string;
   return `${string.charAt(0).toUpperCase()}${string.slice(1)}`;
@@ -18,9 +20,12 @@ export const stripHTML = string => {
         || string.indexOf('>') !== -1
       )
   ) {
-    const tmp = document.createElement('DIV');
-    tmp.innerHTML = string;
-    return tmp.textContent || tmp.innerText || string;
+    const tmp = domPurify.sanitize(string, {
+      ALLOWED_ATTR: [],
+      ALLOWED_TAGS: [],
+      RETURN_DOM_FRAGMENT: true,
+    });
+    return tmp.textContent || '';
   }
   return string;
 };
