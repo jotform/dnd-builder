@@ -40,12 +40,12 @@ const TextEditor = ({
   ) : (
     <div
       className={`f-all ql-editor${isNotEmpty ? '' : ' isEmptyTextElement'}`}
-      dangerouslySetInnerHTML={{
-        __html: isNotEmpty ? _content : placeholder,
-      }}
+      dangerouslySetInnerHTML={isNotEmpty ? { __html: _content } : undefined}
       onDoubleClick={onDoubleClick}
       onKeyDown={() => {}}
-    />
+    >
+      {isNotEmpty ? null : placeholder}
+    </div>
   );
 };
 
