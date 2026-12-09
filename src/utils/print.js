@@ -3,11 +3,18 @@ export const pageSize = ({
   reportLayoutHeight,
   reportLayoutWidth,
 }) => {
-  let size = reportLayout.indexOf('Portrait') > -1
-    ? reportLayout.toLowerCase()
-    : `${reportLayoutWidth}px ${reportLayoutHeight}px`;
-  if (reportLayout === 'A5 Portrait') {
-    size = '147mm 210mm'; // A5 Portrait quick fix
+  if (reportLayout === 'A4 Portrait') {
+    return 'a4 portrait';
   }
-  return size;
+  if (reportLayout === 'A5 Portrait') {
+    return '147mm 210mm'; // A5 Portrait quick fix
+  }
+
+  const width = Number(reportLayoutWidth);
+  const height = Number(reportLayoutHeight);
+  if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) {
+    return 'auto';
+  }
+
+  return `${width}px ${height}px`;
 };
