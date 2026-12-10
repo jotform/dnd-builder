@@ -24,10 +24,12 @@ const StaticPage = ({
         style={style}
       >
         <div className="jfReport-hider o-hidden f-all p-relative">
-          {items.filter(item => (
-            item.isVisible !== undefined
-              ? item.isVisible
-              : true
+          {(Array.isArray(items) ? items : []).filter(item => (
+            item && typeof item === 'object' && (
+              item.isVisible !== undefined
+                ? item.isVisible
+                : true
+            )
           )).map(item => {
             return (
               <StaticItem
