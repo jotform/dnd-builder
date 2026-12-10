@@ -7,6 +7,10 @@ import { createStore, useStore } from 'zustand';
 
 const fn = () => {};
 
+const withPageItems = pages => pages.map(page => (
+  Array.isArray(page?.items) ? page : { ...page, items: [] }
+));
+
 const propStore = props => {
   // eslint-disable-next-line complexity
   return createStore(set => ({
@@ -30,10 +34,10 @@ const propStore = props => {
     onPageVisibilityChanged: props.onPageVisibilityChanged || fn,
     onSelectedItemsChanged: props.onSelectedItemsChanged || fn,
     onSettingChange: props.onSettingChange || fn,
-    pages: props.pages || [],
+    pages: withPageItems(props.pages || []),
     setAcceptedItems: acceptedItems => { set({ acceptedItems }); },
     setItemAccessor: itemAccessor => { set({ itemAccessor }); },
-    setPages: pages => { set({ pages }); },
+    setPages: pages => { set({ pages: withPageItems(pages) }); },
     setSettings: settings => { set({ settings }); },
     settings: props.settings || {
       reportLayout: 'A4 Landscape',
