@@ -138,7 +138,7 @@ const PageItemResizer = ({
   }), [item.height, item.width, zoom]);
 
   const { isLocked } = item;
-  const accessorItemData = useMemo(() => itemAccessor(item), [item, itemAccessor]);
+  const accessorItemData = useMemo(() => itemAccessor?.(item), [item, itemAccessor]);
   const actions = getItemActions(accessorItemData);
 
   return createPortal(

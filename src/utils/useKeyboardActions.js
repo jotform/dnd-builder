@@ -28,7 +28,7 @@ const useKeyboardActions = () => {
   const isMultipleItemSelected = activeElements.length > 1;
 
   const foundItem = findItemById(activeElements.length ? activeElements[0] : null, pages);
-  const actions = foundItem ? getItemActions(itemAccessor(foundItem)) : {};
+  const actions = foundItem ? getItemActions(itemAccessor?.(foundItem)) : {};
 
   const selectedItems = useSelectedElements();
   const moveItemWithKeyboard = (event, direction, value) => {
@@ -76,7 +76,7 @@ const useKeyboardActions = () => {
     e.preventDefault();
     if (isRightPanelOpen) return;
     if (isMultipleItemSelected) return;
-    if (!actions.delete || foundItem.isLocked) {
+    if (!actions?.delete || foundItem.isLocked) {
       return false;
     }
     resetActiveElements();
@@ -87,7 +87,7 @@ const useKeyboardActions = () => {
 
   const handlePaste = () => {
     if (isMultipleItemSelected) return;
-    if (!getItemActions(itemAccessor(itemToPaste)).duplicate) return;
+    if (!getItemActions(itemAccessor?.(itemToPaste)).duplicate) return;
     const itemID = generateId();
     const pageID = getMostVisiblePage(true);
     const offset = itemToPaste.pageID === pageID ? 50 : 0;
@@ -119,7 +119,7 @@ const useKeyboardActions = () => {
       if (key === 'l') {
         // Lock
         if (isMultipleItemSelected) return;
-        if (!actions.lock) return;
+        if (!actions?.lock) return;
         event.preventDefault(); // Dont focus to URL bar
         onAnEventTrigger(
           foundItem.isLocked ? 'unlockReportItem' : 'lockReportItem',
@@ -134,8 +134,8 @@ const useKeyboardActions = () => {
 
       if (key === 'c' || key === 'x') {
         if (isMultipleItemSelected) return;
-        if (!actions.duplicate) return;
-        if (key === 'x' && (!actions.delete || foundItem.isLocked || isRightPanelOpen)) return;
+        if (!actions?.duplicate) return;
+        if (key === 'x' && (!actions?.delete || foundItem.isLocked || isRightPanelOpen)) return;
         // Copy or Cut
         if (key === 'x') {
           onItemRemoveFromPage(event);
@@ -150,7 +150,7 @@ const useKeyboardActions = () => {
 
       if (foundItem && key === 'd') {
         if (isMultipleItemSelected) return;
-        if (!actions.duplicate || foundItem.isLocked) return;
+        if (!actions?.duplicate || foundItem.isLocked) return;
         // Duplicate
         event.preventDefault();
         const itemID = generateId();

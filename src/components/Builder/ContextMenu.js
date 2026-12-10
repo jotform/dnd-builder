@@ -30,7 +30,7 @@ const ContextMenu = ({
   const onItemRemove = usePropStore(state => state.onItemRemove);
   const onPageChange = usePropStore(state => state.onPageChange);
   const itemAccessor = usePropStore(state => state.itemAccessor);
-  const actions = getItemActions(itemAccessor(item));
+  const actions = getItemActions(itemAccessor?.(item));
   const [positions, setPositions] = useState(position);
   const container = useRef(null);
   const itemIndex = items.findIndex(_item => _item.id === item.id);
@@ -107,14 +107,14 @@ const ContextMenu = ({
   };
 
   const deleteItem = () => {
-    if (!actions.delete || item.isLocked) return;
+    if (!actions?.delete || item.isLocked) return;
     onItemRemove(item);
     onClickOutside();
     onAnEventTrigger('removeItem', item.itemType);
   };
 
   const lockOrUnlockItem = () => {
-    if (!actions.lock) return;
+    if (!actions?.lock) return;
     onItemChange({ id: item.id }, { isLocked: item.isLocked ? false : true });
     onClickOutside();
   };
@@ -154,7 +154,7 @@ const ContextMenu = ({
     { func: moveBackward, icon: <icons.moveToBackward />, text: MOVE_BACKWARDS },
     { func: moveToBack, icon: <icons.moveToBack />, text: MOVE_TO_BACK },
     {
-      disabled: !actions.lock,
+      disabled: !actions?.lock,
       func: lockOrUnlockItem,
       icon: item.isLocked ? (
         <icons.unlock className="icon-lock" />
@@ -167,7 +167,7 @@ const ContextMenu = ({
       func: fitToPage, icon: <icons.enterFullscreen className="icon-lock" />, text: FIT_TO_PAGE,
     },
     {
-      class: ' isDanger', disabled: !actions.delete || item.isLocked, func: deleteItem, icon: <icons.trash />, text: DELETE,
+      class: ' isDanger', disabled: !actions?.delete || item.isLocked, func: deleteItem, icon: <icons.trash />, text: DELETE,
     },
   ];
 

@@ -239,7 +239,7 @@ const DraggableItemContent = ({
 
   const itemAccessor = usePropStore(state => state.itemAccessor);
   const accessorItemData = useMemo(() => {
-    return itemAccessor(item);
+    return itemAccessor?.(item);
   }, [item, itemAccessor]);
 
   const actions = getItemActions(accessorItemData);
@@ -253,7 +253,7 @@ const DraggableItemContent = ({
       return;
     }
 
-    if (!actions.settings) {
+    if (!actions?.settings) {
       return;
     }
 
@@ -261,7 +261,7 @@ const DraggableItemContent = ({
   };
 
   const duplicateWithAltKey = e => {
-    if (e.altKey && actions.duplicate && !isLocked) {
+    if (e.altKey && actions?.duplicate && !isLocked) {
       const itemID = generateId();
       const itemToAdd = item;
       setTimeout(() => {
