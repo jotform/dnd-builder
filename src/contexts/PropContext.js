@@ -7,6 +7,9 @@ import { createStore, useStore } from 'zustand';
 
 const fn = () => {};
 
+// Pages without an identity cannot be rendered or edited safely.
+const getPagesWithIDs = pages => pages.filter(page => page?.id != null && page.id !== '');
+
 const propStore = props => {
   // eslint-disable-next-line complexity
   return createStore(set => ({
@@ -30,10 +33,10 @@ const propStore = props => {
     onPageVisibilityChanged: props.onPageVisibilityChanged || fn,
     onSelectedItemsChanged: props.onSelectedItemsChanged || fn,
     onSettingChange: props.onSettingChange || fn,
-    pages: props.pages || [],
+    pages: getPagesWithIDs(props.pages || []),
     setAcceptedItems: acceptedItems => { set({ acceptedItems }); },
     setItemAccessor: itemAccessor => { set({ itemAccessor }); },
-    setPages: pages => { set({ pages }); },
+    setPages: pages => { set({ pages: getPagesWithIDs(pages) }); },
     setSettings: settings => { set({ settings }); },
     settings: props.settings || {
       reportLayout: 'A4 Landscape',
