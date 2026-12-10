@@ -146,6 +146,8 @@ export interface PresentationBarAction {
 // ============================================================================
 
 export interface CommonProps {
+  /** Stable report identity; changing it resets report-specific state. */
+  reportID?: string | number;
   /** Items for to render in the report */
   acceptedItems?: AcceptedItems;
   /** Array of React components to render statically on each page (eg. watermark) */
