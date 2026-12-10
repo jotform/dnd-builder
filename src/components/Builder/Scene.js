@@ -37,6 +37,7 @@ const Scene = () => {
   const pages = usePropStore(state => state.pages);
   const settings = usePropStore(state => state.settings);
   const contextMenuProps = useBuilderStore(state => state.contextMenuProps);
+  const contextMenuItem = contextMenuProps && findItemById(contextMenuProps.id, pages);
   const setContextMenuProps = useBuilderStore(state => state.setContextMenuProps);
   const setGuides = useBuilderStore(state => state.setGuides);
   const zoom = useBuilderStore(state => state.zoom);
@@ -213,12 +214,12 @@ const Scene = () => {
         {isSlidesListType(slidesListType, 'NAVIGATOR') && <SlidesNavigatorToggle />}
         <ZoomControls />
       </div>
-      {contextMenuProps
+      {contextMenuItem
         && (
           <ContextMenu
             exceptionalClasses={['contextMenu-button']}
             height={height}
-            item={findItemById(contextMenuProps.id, pages)}
+            item={contextMenuItem}
             items={findItemsOnPage(contextMenuProps.pageID, pages)}
             onClickOutside={() => setContextMenuProps(null)}
             position={contextMenuProps.position}

@@ -5,7 +5,7 @@ import {
   useMemo,
   useCallback,
 } from 'react';
-import { getZoomValue } from './functions';
+import { findItemById, getZoomValue } from './functions';
 import { SharingTextsModule } from '../constants/texts';
 import { usePropStore } from '../contexts/PropContext';
 import { useBuilderStore } from '../contexts/BuilderContext';
@@ -264,14 +264,7 @@ export const useSelectedElements = () => {
 
   return useMemo(() => {
     if (activeElements.length === 0) return [];
-    const items = activeElements.map(itemID => {
-      let foundItem = {};
-      pages.forEach(page => {
-        const item = page.items.find(el => el.id === itemID);
-        if (item) {
-          foundItem = item;
-        }
-      });
+    const items = activeElements.map(itemID => findItemById(itemID, pages)).filter(Boolean).map(foundItem => {
       const defItem = (acceptedItems[foundItem.itemType] && acceptedItems[foundItem.itemType].defaultItem) || {};
       return { ...defItem, ...foundItem };
     });
