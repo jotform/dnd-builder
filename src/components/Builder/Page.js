@@ -135,6 +135,7 @@ const Page = ({
           const topDifference = additionalData.top - roundedDragCoords.top;
           const _items = activeElements.reduce((acc, curr) => {
             const tempItem = findItemById(curr, pages);
+            if (!tempItem) return acc;
             const itemLeft = Math.round(tempItem.left - leftDifference);
             const itemTop = Math.round(tempItem.top - topDifference);
             acc[curr] = {

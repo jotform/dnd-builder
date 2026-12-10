@@ -191,6 +191,7 @@ const useKeyboardActions = () => {
     }
 
     if (activeElements.length && !shouldPaste) {
+      if (!foundItem) return;
       const arrowKeyCodes = ['ArrowLeft', 'ArrowUp', 'ArrowDown', 'ArrowBottom'];
       if (arrowKeyCodes.includes(e.key)) e.preventDefault();
       keyboardActions(e);

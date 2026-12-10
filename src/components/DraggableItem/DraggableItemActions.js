@@ -42,10 +42,11 @@ const DraggableItemActions = ({
   const selectedElements = useSelectedElements();
   const item = selectedElements[0]; // ACTIONS WORKS ONLY FOR ONE ITEM
 
-  const { isLocked } = item;
-
   const itemId = item?.id;
   const position = useBuilderStore(s => toolbarAlignForItem(s, itemId));
+
+  if (!item) return null;
+  const { isLocked } = item;
 
   const changeLockStatus = () => {
     onAnEventTrigger(isLocked ? 'unlockReportItem' : 'lockReportItem', item.itemType);

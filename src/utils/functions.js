@@ -54,9 +54,9 @@ export const isSelectedItem = (id, activeElements) => {
 };
 
 export const findItemById = (itemID, pages) => {
-  const page = pages.find(p => p.items.find(item => item.id === itemID));
-  if (!page) return null;
-  return page.items.find(item => item.id === itemID);
+  const matches = pages.flatMap(page => page.items.filter(item => item.id === itemID));
+  // ID-only callbacks cannot safely target an item when its ID is ambiguous.
+  return matches.length === 1 ? matches[0] : null;
 };
 
 const traverse = (obj, condition) => condition.split('.').reduce((cur, key) => cur[key], obj);
