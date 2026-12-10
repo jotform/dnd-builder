@@ -44,6 +44,19 @@ $npm install @jotforminc/dnd-builder --save
 
 [Stories & Documentation](https://www.jotform.com/open-source/dnd-builder/)
 
+### Switching reports
+
+Pass a stable `reportID` when reusing a mounted builder for different reports:
+
+```jsx
+<Builder {...builderProps} reportID={report.id} pages={report.pages} />
+```
+
+Change `reportID` together with the report data. This resets unsaved settings,
+selection and cached report callbacks, even when reports reuse the same item IDs.
+Keep the ID unchanged while editing the same report. The same prop is supported
+by Preview, Presentation and Print.
+
 ## Features & Core characteristics
 
 - Ready to use 🎁 💈

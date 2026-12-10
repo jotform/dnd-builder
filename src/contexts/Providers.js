@@ -12,6 +12,7 @@ const Providers = ({
   mode,
   onRightPanelsToggled,
   presentationBarActions,
+  reportID,
   selectedReportItemIDs,
   shouldShowRightPanelInitially,
   slidesListType,
@@ -20,6 +21,7 @@ const Providers = ({
 }) => {
   return (
     <BuilderProvider
+      key={reportID}
       activeElement={selectedReportItemIDs}
       clickOutsideIgnoreSelectors={clickOutsideIgnoreSelectors}
       defaultZoom={defaultZoom}
@@ -59,6 +61,8 @@ Providers.propTypes = {
   onRightPanelsToggled: PropTypes.func,
   /** To pass in action definitions that will be rendered as buttons */
   presentationBarActions: PropTypes.arrayOf(PropTypes.shape({})),
+  /** Stable report identity; changing it resets all report-specific state. */
+  reportID: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
   /** Selected report item IDs */
   selectedReportItemIDs: PropTypes.array,
   /** Flag for fixed action bar */
