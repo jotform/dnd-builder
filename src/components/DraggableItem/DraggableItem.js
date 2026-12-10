@@ -238,7 +238,7 @@ const DraggableItemContent = ({
 
   const itemAccessor = usePropStore(state => state.itemAccessor);
   const accessorItemData = useMemo(() => {
-    return itemAccessor(item);
+    return itemAccessor(item) || {};
   }, [item, itemAccessor]);
 
   const { actions = { settings: true } } = accessorItemData;
