@@ -585,6 +585,12 @@ export const onChangeFunction = (
             const { cast } = config.ifValueEquals[value][settingKey];
             let { value: newSetting } = config.ifValueEquals[value][settingKey];
             const _newSettings = newSettings;
+            if (
+              Object.prototype.hasOwnProperty.call(config.ifValueEquals[value][settingKey], 'ifIsEqualPreviousValue')
+              && ifIsEqualPreviousValue !== selectedItem[settingKey]
+            ) {
+              return _newSettings;
+            }
             if (typeof newSetting !== 'string') {
               _newSettings[settingKey] = newSetting;
               return _newSettings;
@@ -602,9 +608,6 @@ export const onChangeFunction = (
                 }
                 return _acc;
               }, newSetting);
-            }
-            if (ifIsEqualPreviousValue && ifIsEqualPreviousValue !== selectedItem[settingKey]) {
-              return _newSettings;
             }
             _newSettings[settingKey] = newSetting;
             return _newSettings;
