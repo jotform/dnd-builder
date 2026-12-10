@@ -10,6 +10,7 @@ import { resizeStaticProps } from '../constants/staticProps';
 import TextEditorToolbar from './TextEditor/CustomToolbar';
 
 import DraggableItemActions from './DraggableItem/DraggableItemActions';
+import getItemActions from '../utils/getItemActions';
 import ItemPositioner from './ItemPositioner';
 import withClickOutside from './withClickOutside';
 import { useBuilderStore } from '../contexts/BuilderContext';
@@ -137,8 +138,8 @@ const PageItemResizer = ({
   }), [item.height, item.width, zoom]);
 
   const { isLocked } = item;
-  const accessorItemData = useMemo(() => itemAccessor(item), [item, itemAccessor]);
-  const { actions } = accessorItemData;
+  const accessorItemData = useMemo(() => itemAccessor?.(item), [item, itemAccessor]);
+  const actions = getItemActions(accessorItemData);
 
   return createPortal(
     <ItemPositioner

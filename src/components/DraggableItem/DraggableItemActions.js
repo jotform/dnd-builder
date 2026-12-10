@@ -4,6 +4,7 @@ import { useSelectedElements, useTranslatedTexts } from '../../utils/hooks';
 import { usePropStore } from '../../contexts/PropContext';
 import { useBuilderStore } from '../../contexts/BuilderContext';
 import generateId from '../../utils/generateId';
+import getItemActions from '../../utils/getItemActions';
 
 const DEFAULT_TOOLBAR_ALIGN = 'right-align';
 
@@ -16,12 +17,7 @@ const toolbarAlignForItem = (state, selectedId) => {
 };
 
 const DraggableItemActions = ({
-  actions = {
-    delete: true,
-    duplicate: true,
-    lock: true,
-    settings: true,
-  },
+  actions = getItemActions(),
 }) => {
   const {
     DELETE_ITEM,
@@ -48,6 +44,7 @@ const DraggableItemActions = ({
   const position = useBuilderStore(s => toolbarAlignForItem(s, itemId));
 
   const changeLockStatus = () => {
+    if (!actions?.lock) return;
     onAnEventTrigger(isLocked ? 'unlockReportItem' : 'lockReportItem', item.itemType);
     onItemChange({ id: item.id }, { isLocked: isLocked ? false : true });
     if (!isLocked) {
@@ -56,6 +53,7 @@ const DraggableItemActions = ({
   };
 
   const deleteItem = () => {
+    if (!actions?.delete || isLocked) return;
     setIsRightPanelOpen(false);
     resetActiveElements();
     onItemRemove(item);
@@ -63,6 +61,7 @@ const DraggableItemActions = ({
   };
 
   const duplicateItem = () => {
+    if (!actions?.duplicate || isLocked) return;
     const itemID = generateId();
     onItemAdd({
       ...item,
@@ -84,6 +83,7 @@ const DraggableItemActions = ({
       <div className={`report-item-toolbar isLocked forLocked ${position}`}>
         <button
           className="report-item-toolbar-item"
+          disabled={!actions?.lock}
           onClick={changeLockStatus}
           type="button"
         >
@@ -94,7 +94,7 @@ const DraggableItemActions = ({
   }
   return (
     <div className={`report-item-toolbar ${position}`}>
-      {actions.settings && (
+      {actions?.settings && (
         <button
           className="report-item-toolbar-item"
           onClick={openSettings}
@@ -104,7 +104,7 @@ const DraggableItemActions = ({
           <icons.settings className="toolbar-icon" />
         </button>
       )}
-      {actions.duplicate && (
+      {actions?.duplicate && (
         <button
           className="report-item-toolbar-item"
           onClick={duplicateItem}
@@ -114,7 +114,7 @@ const DraggableItemActions = ({
           <icons.duplicate className="toolbar-icon" />
         </button>
       )}
-      {actions.lock && (
+      {actions?.lock && (
         <button
           className="report-item-toolbar-item"
           onClick={changeLockStatus}
@@ -124,7 +124,7 @@ const DraggableItemActions = ({
           <icons.unlock className="toolbar-icon" />
         </button>
       )}
-      {actions.delete && (
+      {actions?.delete && (
         <button
           className="report-item-toolbar-item error"
           onClick={deleteItem}

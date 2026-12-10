@@ -13,6 +13,7 @@ import PageItemResizer from '../PageItemResizer';
 import ErrorBoundary from '../ErrorBoundary/ErrorBoundary';
 import * as classNames from '../../constants/classNames';
 import generateId from '../../utils/generateId';
+import getItemActions from '../../utils/getItemActions';
 import {
   addEventListenerForSidebar,
   removeEventListenerForSidebar,
@@ -238,10 +239,10 @@ const DraggableItemContent = ({
 
   const itemAccessor = usePropStore(state => state.itemAccessor);
   const accessorItemData = useMemo(() => {
-    return itemAccessor(item);
+    return itemAccessor?.(item);
   }, [item, itemAccessor]);
 
-  const { actions = { settings: true } } = accessorItemData;
+  const actions = getItemActions(accessorItemData);
 
   const onDoubleClick = e => {
     if (
@@ -252,7 +253,7 @@ const DraggableItemContent = ({
       return;
     }
 
-    if (!actions.settings) {
+    if (!actions?.settings) {
       return;
     }
 
@@ -260,7 +261,7 @@ const DraggableItemContent = ({
   };
 
   const duplicateWithAltKey = e => {
-    if (e.altKey) {
+    if (e.altKey && actions?.duplicate && !isLocked) {
       const itemID = generateId();
       const itemToAdd = item;
       setTimeout(() => {
