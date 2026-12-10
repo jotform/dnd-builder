@@ -66,9 +66,9 @@ const hideOrShowWhen = (selectedItem, setting, itemAccessor) => {
     return false;
   }
 
-  if (setting.visible) {
+  if (setting.visible !== undefined && setting.visible !== null) {
     return typeof setting.visible === 'function'
-      ? setting.visible({ item: selectedItem, itemAccessor })
+      ? !!setting.visible({ item: selectedItem, itemAccessor })
       : !!setting.visible;
   }
 
