@@ -6,6 +6,7 @@ import { findItemById, getDimensions, getMostVisiblePage } from './functions';
 import { useEventListener, useSelectedElements } from './hooks';
 import { EVENT_IGNORED_FIELDS, EVENT_IGNORED_ROLES } from '../constants/eventIgnoredRoles';
 import generateId from './generateId';
+import getItemActions from './getItemActions';
 
 const useKeyboardActions = () => {
   const [itemToPaste, setItemToPaste] = useState(null);
@@ -22,10 +23,12 @@ const useKeyboardActions = () => {
   const onItemRemove = usePropStore(state => state.onItemRemove);
   const onItemChange = usePropStore(state => state.onItemChange);
   const onAnEventTrigger = usePropStore(state => state.onAnEventTrigger);
+  const itemAccessor = usePropStore(state => state.itemAccessor);
 
   const isMultipleItemSelected = activeElements.length > 1;
 
   const foundItem = findItemById(activeElements.length ? activeElements[0] : null, pages);
+  const actions = foundItem ? getItemActions(itemAccessor(foundItem)) : {};
 
   const selectedItems = useSelectedElements();
   const moveItemWithKeyboard = (event, direction, value) => {
@@ -73,7 +76,7 @@ const useKeyboardActions = () => {
     e.preventDefault();
     if (isRightPanelOpen) return;
     if (isMultipleItemSelected) return;
-    if (foundItem.isLocked) {
+    if (!actions.delete || foundItem.isLocked) {
       return false;
     }
     resetActiveElements();
@@ -84,6 +87,7 @@ const useKeyboardActions = () => {
 
   const handlePaste = () => {
     if (isMultipleItemSelected) return;
+    if (!getItemActions(itemAccessor(itemToPaste)).duplicate) return;
     const itemID = generateId();
     const pageID = getMostVisiblePage(true);
     const offset = itemToPaste.pageID === pageID ? 50 : 0;
@@ -115,6 +119,7 @@ const useKeyboardActions = () => {
       if (key === 'l') {
         // Lock
         if (isMultipleItemSelected) return;
+        if (!actions.lock) return;
         event.preventDefault(); // Dont focus to URL bar
         onAnEventTrigger(
           foundItem.isLocked ? 'unlockReportItem' : 'lockReportItem',
@@ -129,6 +134,8 @@ const useKeyboardActions = () => {
 
       if (key === 'c' || key === 'x') {
         if (isMultipleItemSelected) return;
+        if (!actions.duplicate) return;
+        if (key === 'x' && (!actions.delete || foundItem.isLocked || isRightPanelOpen)) return;
         // Copy or Cut
         if (key === 'x') {
           onItemRemoveFromPage(event);
@@ -143,6 +150,7 @@ const useKeyboardActions = () => {
 
       if (foundItem && key === 'd') {
         if (isMultipleItemSelected) return;
+        if (!actions.duplicate || foundItem.isLocked) return;
         // Duplicate
         event.preventDefault();
         const itemID = generateId();
@@ -191,6 +199,7 @@ const useKeyboardActions = () => {
     }
 
     if (activeElements.length && !shouldPaste) {
+      if (!foundItem) return;
       const arrowKeyCodes = ['ArrowLeft', 'ArrowUp', 'ArrowDown', 'ArrowBottom'];
       if (arrowKeyCodes.includes(e.key)) e.preventDefault();
       keyboardActions(e);
